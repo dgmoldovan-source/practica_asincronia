@@ -1,4 +1,4 @@
-const chosenChar = document.querySelector("#character-list");
+const charList = document.querySelector("#character-list");
 const charImg =  document.querySelector(".character-image");
 
 let characters = [];
@@ -12,7 +12,7 @@ fetch("https://thronesapi.com/api/v2/Characters")
       const option = document.createElement("option");
       option.innerText = character.fullName;
       option.value = character.fullName;
-      chosenChar.appendChild(option);
+      charList.appendChild(option);
     }
   })
   .catch((error) => {
@@ -28,6 +28,6 @@ function updateCharImg(charName) {
   charImg.src = selectedChar.imageUrl;
 }
 
-chosenChar.addEventListener("change", (event) => {
+charList.addEventListener("change", (event) => {
   updateCharImg(event.target.value);
 });
